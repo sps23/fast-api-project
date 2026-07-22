@@ -1,0 +1,167 @@
+---
+layout: default
+---
+
+<article class="post">
+    <header class="post-header card">
+        <h1 class="post-title">{{ page.title }}</h1>
+        <div class="post-meta">
+            <span class="post-date">
+                <time datetime="{{ page.date | date_to_xmlschema }}">
+                    {{ page.date | date: "%B %d, %Y" }}
+                </time>
+            </span>
+            {% if page.author %}
+            <span class="post-author">by {{ page.author }}</span>
+            {% endif %}
+            {% if page.categories %}
+            <span class="post-categories">
+                {% for category in page.categories %}
+                    <a href="{{ '/categories/#' | append: category | relative_url }}" class="category-link">
+                        {{ category }}
+                    </a>
+                    {% unless forloop.last %}, {% endunless %}
+                {% endfor %}
+            </span>
+            {% endif %}
+        </div>
+
+        {% if page.tags %}
+        <div class="tags">
+            {% for tag in page.tags %}
+                <a href="{{ '/tags/#' | append: tag | relative_url }}" class="tag">{{ tag }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </header>
+
+    <div class="post-content">
+        {% if page.image %}
+        <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" class="post-image img-responsive" loading="lazy">
+        {% endif %}
+
+        {{ content }}
+    </div>
+
+    <footer class="post-footer card">
+        <div class="post-navigation">
+            <div class="nav-prev">
+                {% if page.previous %}
+                    <a href="{{ page.previous.url | relative_url }}" class="btn btn-secondary">
+                        ← Previous: {{ page.previous.title }}
+                    </a>
+                {% endif %}
+            </div>
+            <div class="nav-next">
+                {% if page.next %}
+                    <a href="{{ page.next.url | relative_url }}" class="btn btn-secondary">
+                        Next: {{ page.next.title }} →
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if page.related_posts %}
+        <div class="related-posts mt-lg">
+            <h3>Related Posts</h3>
+            <ul class="post-list">
+                {% for post in page.related_posts limit:3 %}
+                    <li class="post-item">
+                        <a href="{{ post.url | relative_url }}">
+                            <h4 class="post-title">{{ post.title }}</h4>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </footer>
+</article>
+
+<style>
+.post {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.post-header {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.post-title {
+  margin-top: 0;
+}
+
+.post-content {
+  background-color: var(--color-white);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.8;
+}
+
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  margin-top: var(--spacing-2xl);
+  margin-bottom: var(--spacing-md);
+}
+
+.post-content p {
+  margin-bottom: var(--spacing-lg);
+}
+
+.post-content img {
+  margin: var(--spacing-lg) 0;
+}
+
+.post-footer {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.post-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.nav-prev, .nav-next {
+  flex: 1;
+  min-width: 200px;
+}
+
+.nav-next {
+  text-align: right;
+}
+
+.related-posts {
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.post-image {
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+  .post-content {
+    padding: var(--spacing-md);
+  }
+
+  .post-navigation {
+    flex-direction: column;
+  }
+
+  .nav-next {
+    text-align: left;
+  }
+
+  .post-meta {
+    flex-direction: column;
+  }
+}
+</style>
+

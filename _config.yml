@@ -1,0 +1,78 @@
+# Jekyll Configuration for GitHub Pages Blog
+
+# Site settings
+title: Python Learning Journey
+description: "A comprehensive blog documenting my Python learning journey, from basics to advanced FastAPI concepts"
+url: "https://sylwesterstocki.github.io"
+baseurl: "/FastAPIProject"
+repository: sylwesterstocki/FastAPIProject
+lang: en
+author:
+  name: Sylwester Stocki
+  email: sylwester@example.com
+  bio: "Learning Python and building APIs with FastAPI"
+
+# Theme and plugins
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+# Markdown processor
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Permalink structure - organize by date and title
+permalink: /blog/:year/:month/:day/:title/
+
+# Collections
+collections:
+  pages:
+    output: true
+    permalink: /:name/
+
+# Exclude files from Jekyll build
+exclude:
+  - .gitignore
+  - .git
+  - .venv
+  - README.md
+  - ARCHITECTURE.md
+  - BLOG_README.md
+  - CONTRIBUTING.md
+  - JEKYLL_QUICK_REFERENCE.md
+  - LEARNING_ROADMAP.md
+  - main.py
+  - SETUP_COMPLETE.md
+  - test_main.http
+  - lessons
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+
+# Default settings for posts
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      author: "Sylwester Stocki"
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"
+
+# Social media links
+social:
+  github: sylwesterstocki
+  linkedin: sylwester-stocki
+
+# Build settings
+future: false
+show_excerpts: true
+

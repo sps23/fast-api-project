@@ -1,0 +1,40 @@
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>{{ site.title }}</h3>
+                <p>{{ site.description }}</p>
+                <p>by {{ site.author.name }}</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{{ '/' | relative_url }}">Home</a></li>
+                    <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
+                    <li><a href="{{ '/about/' | relative_url }}">About Me</a></li>
+                    <li><a href="{{ '/categories/' | relative_url }}">Categories</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul>
+                    {% if site.social.github %}
+                    <li><a href="https://github.com/{{ site.social.github }}" target="_blank">GitHub</a></li>
+                    {% endif %}
+                    {% if site.social.linkedin %}
+                    <li><a href="https://linkedin.com/in/{{ site.social.linkedin }}" target="_blank">LinkedIn</a></li>
+                    {% endif %}
+                    <li><a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}. All rights reserved.</p>
+            <p>Built with <a href="https://jekyllrb.com/">Jekyll</a> and hosted on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+        </div>
+    </div>
+</footer>
+
