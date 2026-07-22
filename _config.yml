@@ -3,9 +3,9 @@
 # Site settings
 title: Python Learning Journey
 description: "A comprehensive blog documenting my Python learning journey, from basics to advanced FastAPI concepts"
-url: "https://sylwesterstocki.github.io"
-baseurl: "/FastAPIProject"
-repository: sylwesterstocki/FastAPIProject
+url: "https://sps23.github.io"
+baseurl: "/fast-api-project"
+repository: sps23/fast-api-project
 lang: en
 author:
   name: Sylwester Stocki
