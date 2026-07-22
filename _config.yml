@@ -52,6 +52,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
+  - vendor
 
 # Default settings for posts
 defaults:
